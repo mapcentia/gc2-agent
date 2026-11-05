@@ -151,3 +151,4 @@ the host app's origin.
     explicit per-call user confirmation (see above) before execution.
   - `read` — `get*` tools and `postSql`, the latter only when the query is
     verified `SELECT`/`WITH`/`EXPLAIN`/`SHOW`; these auto-execute.
+
