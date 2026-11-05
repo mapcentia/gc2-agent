@@ -3,7 +3,7 @@ import type {
   AgentEvent,
   PendingToolRequest,
   ResumePayload,
-} from "@centia-io/agent-protocol";
+} from "@mapcentia/gc2-agent-protocol";
 import { classifyTool, isReadOnlySql } from "./guardrails.js";
 import type {
   IncomingMessage,

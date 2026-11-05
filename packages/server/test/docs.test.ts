@@ -26,13 +26,13 @@ test("resolveDocsRoot returns null when nothing resolves", () => {
   assert.equal(resolveDocsRoot({ MCP_DOCS_PATH: "/nonexistent-xyz" }), null);
 });
 
-test("loadAgentDocs takes core rules from the centia-rules skill when present", async () => {
+test("loadAgentDocs takes core rules from the gc2-rules skill when present", async () => {
   const docs = await loadAgentDocs(FIXTURE);
-  assert.equal(docs.coreRules?.source, "centia-rules");
+  assert.equal(docs.coreRules?.source, "gc2-rules");
   assert.match(docs.coreRules?.body ?? "", /Fixture Core Rules/);
   assert.doesNotMatch(docs.coreRules?.body ?? "", /^---/); // frontmatter stripped
   assert.match(docs.agentsMd ?? "", /AGENTS.md - Fixture/); // stub still read
-  // centia-rules is not catalogued as an on-demand skill; broken-skill (no
+  // gc2-rules is not catalogued as an on-demand skill; broken-skill (no
   // frontmatter) is skipped.
   assert.deepEqual(
     docs.skills.map((s) => s.name),
@@ -66,10 +66,10 @@ test("skillReader returns the full body for a known skill", async () => {
   assert.match(result.content, /Full body here/);
 });
 
-test("skillReader still serves centia-rules even though it is not catalogued", async () => {
+test("skillReader still serves gc2-rules even though it is not catalogued", async () => {
   const docs = await loadAgentDocs(FIXTURE);
   const read = skillReader(docs);
-  const result = await read({ id: "t1", name: "readSkill", input: { name: "centia-rules" } });
+  const result = await read({ id: "t1", name: "readSkill", input: { name: "gc2-rules" } });
   assert.equal(result.isError, false);
   assert.match(result.content, /Rule one/);
 });

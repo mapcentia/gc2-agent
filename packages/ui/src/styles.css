@@ -1,4 +1,4 @@
-/* @centia-io/agent-ui — scoped, theme via CSS variables. Hosts may override
+/* @mapcentia/gc2-agent-ui — scoped, theme via CSS variables. Hosts may override
    the --ca-* variables; sensible light defaults below, dark via
    [data-ca-theme="dark"] on any ancestor. */
 .ca-root {

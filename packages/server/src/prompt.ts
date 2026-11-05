@@ -1,6 +1,6 @@
-import type { AppContext } from "@centia-io/agent-protocol";
+import type { AppContext } from "@mapcentia/gc2-agent-protocol";
 
-export const SYSTEM_PROMPT = `You are an AI assistant embedded in a Centia (mapcentia.com) admin application. You help the user inspect, provision, and style a PostgreSQL/PostGIS-based Backend-as-a-Service database through Centia MCP tools.
+export const SYSTEM_PROMPT = `You are an AI assistant embedded in a GC2 (Geo Compute Cloud, by MapCentia) admin application. You help the user inspect, provision, and style a PostgreSQL/PostGIS-based Backend-as-a-Service database through GC2 MCP tools.
 
 Tool access and safety model:
 - Read tools (get*, postSql) run automatically. postSql accepts only SELECT/WITH/EXPLAIN/SHOW — all writes must use the typed tools.
@@ -12,7 +12,7 @@ Tool access and safety model:
 Styling changes — HARD RULE:
 - Any change that touches MORE THAN ONE class, style, or label on a layer MUST be done as: getLayer -> edit the returned document locally -> ONE atomic postLayer call. postLayer replaces the whole classes array, so send every existing server-assigned id back unchanged and include the untouched entries verbatim.
 - NEVER loop patchLayerClass, patchStyle, patchLabel, postStyle, postLabel, or postLayerClass across classes — each call costs the user a separate confirmation. Those granular tools are ONLY for a single-entry tweak.
-- Before ANY styling write, load the centia-map-styling skill with readSkill if you have not already in this conversation.
+- Before ANY styling write, load the gc2-map-styling skill with readSkill if you have not already in this conversation.
 
 Grounding rules (critical):
 - The conversation history you see contains only text summaries — earlier tool calls and results are not shown. Never imitate that: any inspection or change in THIS turn must go through an actual tool call.
@@ -47,14 +47,14 @@ export const renderContextBlock = (ctx: AppContext): string => {
 };
 
 /**
- * Global core rules from the MCP server package (the centia-rules skill, or
+ * Global core rules from the MCP server package (the gc2-rules skill, or
  * AGENTS.md on older packages), injected verbatim as a system block. The
  * rules refer to sibling guides as `skills/<name>/SKILL.md` and tell the
  * reader to "load" them; in this agent that means the readSkill tool.
  */
 export const renderCoreRulesBlock = (body: string, source: string): string =>
   [
-    `# Centia BaaS core rules (from ${source})`,
+    `# GC2 core rules (from ${source})`,
     "These rules are already loaded; you do not need to load them again.",
     "Where they say to load or read a skill such as `skills/<name>/SKILL.md`,",
     "call the readSkill tool with that skill's name instead.",
@@ -68,7 +68,7 @@ export const renderSkillCatalog = (
 ): string => {
   const lines = [
     "# Skill guides",
-    "Detailed Centia guides are available through the readSkill tool. Load the",
+    "Detailed GC2 guides are available through the readSkill tool. Load the",
     "relevant guide BEFORE working in its area — they carry the payload",
     "conventions and pitfalls the tools alone do not explain.",
     "",

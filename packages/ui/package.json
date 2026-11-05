@@ -1,11 +1,11 @@
 {
-  "name": "@centia-io/agent-ui",
-  "version": "0.1.0",
+  "name": "@mapcentia/gc2-agent-ui",
+  "version": "0.2.0",
   "description": "Embeddable React chat component for the Centia AI agent",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/centia-io/centia-agent"
+    "url": "https://github.com/mapcentia/gc2-agent"
   },
   "type": "module",
   "main": "./dist/index.js",
@@ -26,7 +26,7 @@
     "test": "tsx --test test/*.test.ts"
   },
   "dependencies": {
-    "@centia-io/agent-protocol": "workspace:*",
+    "@mapcentia/gc2-agent-protocol": "workspace:*",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1"
   },

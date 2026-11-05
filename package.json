@@ -1,5 +1,5 @@
 {
-  "name": "centia-agent",
+  "name": "gc2-agent",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.25.0",

@@ -1,4 +1,4 @@
-import type { PendingToolRequest } from "@centia-io/agent-protocol";
+import type { PendingToolRequest } from "@mapcentia/gc2-agent-protocol";
 
 export type UiToolCall = {
   id: string;

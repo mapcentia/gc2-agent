@@ -1,15 +1,15 @@
 # syntax=docker/dockerfile:1
 #
-# centia-agent server image. Build from the workspace root:
+# gc2-agent server image. Build from the workspace root:
 #   docker build -t mapcentia/gc2-agent:latest .
 #
 # Runtime env is supplied by the deployment (see docker-compose.yml and
 # .env.example) - no secrets are baked in here.
 
 ARG NODE_IMAGE=node:22-slim
-# Pinned so a rebuild is reproducible. Bump deliberately; >= 1.0.36 ships the
-# core rules as the centia-rules skill (1.0.17+ works via the AGENTS.md fallback).
-ARG MCP_SERVER_VERSION=1.0.36
+# Pinned so a rebuild is reproducible. Bump deliberately; >= 1.1.0 ships the
+# core rules as the gc2-rules skill (1.0.17+ works via the AGENTS.md fallback).
+ARG MCP_SERVER_VERSION=1.1.0
 
 ###############################################################################
 # Stage 1 - install workspace deps + build the protocol package
@@ -29,8 +29,8 @@ COPY packages/server ./packages/server
 # allowlisted; its native binary ships in @esbuild/linux-x64, so skipping the
 # script is harmless. The "Ignored build scripts" warning is expected.
 RUN pnpm install --frozen-lockfile \
-    && pnpm --filter @centia-io/agent-protocol build \
-    && pnpm --filter @centia-io/agent-server typecheck
+    && pnpm --filter @mapcentia/gc2-agent-protocol build \
+    && pnpm --filter @mapcentia/gc2-agent-server typecheck
 
 ###############################################################################
 # Stage 2 - runtime
@@ -46,9 +46,9 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends tini \
     && rm -rf /var/lib/apt/lists/*
 
-# The server spawns the Centia MCP server as a stdio child per user token, so
+# The server spawns the GC2 MCP server as a stdio child per user token, so
 # it has to live in the image. Globally installed => stable path for MCP_ARGS.
-RUN npm install -g @centia-io/mcp-server@${MCP_SERVER_VERSION} \
+RUN npm install -g @mapcentia/gc2-mcp-server@${MCP_SERVER_VERSION} \
     && npm cache clean --force
 
 # Copy the installed workspace (pnpm's node_modules are relative symlinks, so
@@ -58,7 +58,7 @@ WORKDIR /app
 COPY --from=build --chown=node:node /app /app
 
 ENV MCP_COMMAND=node \
-    MCP_ARGS=/usr/local/lib/node_modules/@centia-io/mcp-server/dist/index.js \
+    MCP_ARGS=/usr/local/lib/node_modules/@mapcentia/gc2-mcp-server/dist/index.js \
     PORT=8790
 EXPOSE 8790
 

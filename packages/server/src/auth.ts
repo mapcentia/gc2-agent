@@ -3,7 +3,7 @@
  * LLM tokens. GC2 itself enforces per-tool rights afterwards.
  */
 export const verifyToken = async (token: string): Promise<boolean> => {
-  const base = process.env["API_BASE_URL"] ?? "https://api.centia.io";
+  const base = process.env["API_BASE_URL"] ?? "https://api.gc2.io";
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 10_000);
   try {

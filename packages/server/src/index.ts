@@ -3,7 +3,7 @@ import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { stream } from "hono/streaming";
-import type { ChatRequest } from "@centia-io/agent-protocol";
+import type { ChatRequest } from "@mapcentia/gc2-agent-protocol";
 import { verifyToken } from "./auth.js";
 import { mcpExecutor, runAgentStream, type ExecuteFn } from "./chat.js";
 import { READ_SKILL_TOOL, loadAgentDocs, resolveDocsRoot, skillReader } from "./docs.js";
@@ -30,7 +30,7 @@ const readSkill = skillReader(docs);
 if (!docsRoot) {
   console.warn("[boot] MCP docs not found (set MCP_DOCS_PATH); running without core rules/skills");
 } else if (!docs.coreRules) {
-  console.warn(`[boot] no core rules found under ${docsRoot} (expected skills/centia-rules/SKILL.md or AGENTS.md)`);
+  console.warn(`[boot] no core rules found under ${docsRoot} (expected skills/gc2-rules/SKILL.md or AGENTS.md)`);
 }
 
 const staticSystemBlocks: string[] = [SYSTEM_PROMPT];
@@ -73,7 +73,7 @@ app.post("/api/chat", async (c) => {
   }
 
   if (!(await verifyToken(token))) {
-    return c.json({ error: "Invalid or expired Centia token" }, 401);
+    return c.json({ error: "Invalid or expired GC2 token" }, 401);
   }
 
   let session;
@@ -118,7 +118,7 @@ app.post("/api/chat", async (c) => {
 });
 
 serve({ fetch: app.fetch, port: PORT }, (info) => {
-  console.log(`centia-agent server on http://localhost:${info.port}`);
+  console.log(`gc2-agent server on http://localhost:${info.port}`);
   console.log(`provider=${adapter.provider} model=${adapter.model}`);
   console.log(`mcp: ${process.env["MCP_COMMAND"] ?? "node"} ${process.env["MCP_ARGS"] ?? "(MCP_ARGS not set!)"}`);
   console.log(`docs: coreRules=${docs.coreRules?.source ?? "none"} skills=${docs.skills.length}`);

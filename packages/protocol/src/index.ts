@@ -1,4 +1,4 @@
-/** Wire protocol between @centia-io/agent-ui and @centia-io/agent-server. */
+/** Wire protocol between @mapcentia/gc2-agent-ui and @mapcentia/gc2-agent-server. */
 
 export type Role = "user" | "assistant";
 

@@ -34,10 +34,16 @@ test("skill catalog lists names, descriptions and the readSkill instruction", ()
 });
 
 test("core rules block wraps the rules and maps skill paths onto readSkill", () => {
-  const block = renderCoreRulesBlock("# Core Rules\n- Rule one.", "centia-rules");
+  const block = renderCoreRulesBlock("# Core Rules\n- Rule one.", "gc2-rules");
   assert.match(block, /Core Rules/);
   assert.match(block, /Rule one/);
-  assert.match(block, /centia-rules/);
+  assert.match(block, /gc2-rules/);
   assert.match(block, /readSkill/);
   assert.match(renderCoreRulesBlock("x", "AGENTS.md"), /AGENTS\.md/);
+});
+
+test("system prompt introduces the product as GC2 (Geo Compute Cloud) and points at the gc2-map-styling skill", () => {
+  assert.match(SYSTEM_PROMPT, /GC2 \(Geo Compute Cloud/);
+  assert.match(SYSTEM_PROMPT, /gc2-map-styling/);
+  assert.doesNotMatch(SYSTEM_PROMPT, /\bCentia\b/);
 });

@@ -1,4 +1,4 @@
-import type { AgentEvent, ChatRequest } from "@centia-io/agent-protocol";
+import type { AgentEvent, ChatRequest } from "@mapcentia/gc2-agent-protocol";
 
 export const createNdjsonSplitter = (
   onLine: (line: string) => void,

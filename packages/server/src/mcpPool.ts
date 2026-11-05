@@ -22,7 +22,7 @@ const truncate = (s: string): string =>
       "Add LIMIT/OFFSET, narrow the query, or paginate to see more.]";
 
 /**
- * Spawn the Centia MCP server as a stdio child with the user's token in its
+ * Spawn the GC2 MCP server as a stdio child with the user's token in its
  * env (API_TOKEN is how today's mcp-server receives auth). One process per
  * distinct token; the pool below bounds and reaps them.
  */
@@ -38,18 +38,18 @@ export const stdioSessionFactory: SessionFactory = async (token) => {
     env: {
       ...(process.env["PATH"] ? { PATH: process.env["PATH"] } : {}),
       API_TOKEN: token,
-      API_BASE_URL: process.env["API_BASE_URL"] ?? "https://api.centia.io",
+      API_BASE_URL: process.env["API_BASE_URL"] ?? "https://api.gc2.io",
     },
     stderr: "inherit",
   });
-  const client = new Client({ name: "centia-agent", version: "0.1.0" }, { capabilities: {} });
+  const client = new Client({ name: "gc2-agent", version: "0.2.0" }, { capabilities: {} });
   await client.connect(transport);
 
   const { tools } = await client.listTools();
   const exposed = filterExposedTools(tools).map(
     (t): Anthropic.Tool => ({
       name: t.name,
-      description: t.description ?? `Centia MCP tool: ${t.name}`,
+      description: t.description ?? `GC2 MCP tool: ${t.name}`,
       input_schema: t.inputSchema as Anthropic.Tool["input_schema"],
     }),
   );

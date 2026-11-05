@@ -1,9 +1,9 @@
-# Production stack for the centia-agent server (Docker Swarm, same layout as
+# Production stack for the gc2-agent server (Docker Swarm, same layout as
 # gc2-chat: Traefik on the shared `web` overlay -> nginx edge -> agent).
 #
 #   docker compose build
 #   docker compose push                      # if deploying from a registry
-#   docker stack deploy -c <(docker compose config) centia-agent
+#   docker stack deploy -c <(docker compose config) gc2-agent
 #
 # `docker stack deploy` does not read .env by itself; piping through
 # `docker compose config` resolves the ${VAR} references below from .env
@@ -38,7 +38,7 @@ services:
           cpus: '0.5'
           memory: 128M
       labels:
-        - traefik.backend=centia-agent
+        - traefik.backend=gc2-agent
         # Same hostname as the host app; only the /agent prefix lands here.
         - traefik.frontend.rule=Host:${AGENT_HOST:?set AGENT_HOST};PathPrefix:/agent
         - traefik.port=80
@@ -76,8 +76,8 @@ services:
       # The user's own Centia token is injected per session from the
       # request's Bearer header - there is no service-level API_TOKEN.
       - MCP_COMMAND=node
-      - MCP_ARGS=/usr/local/lib/node_modules/@centia-io/mcp-server/dist/index.js
-      - API_BASE_URL=${API_BASE_URL:-https://api.centia.io}
+      - MCP_ARGS=/usr/local/lib/node_modules/@mapcentia/gc2-mcp-server/dist/index.js
+      - API_BASE_URL=${API_BASE_URL:-https://api.gc2.io}
       - PORT=8790
     # Graceful shutdown is not implemented in the server (no SIGTERM handler;
     # pooled MCP children are not closed explicitly). tini in the image

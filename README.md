@@ -1,19 +1,19 @@
-# centia-agent
+# gc2-agent
 
 A chat agent that lets a Centia BaaS user talk to their own database and
 schema through an LLM, using the Centia MCP server as the tool layer. Three
 workspace packages:
 
-- **`packages/protocol`** (`@centia-io/agent-protocol`) — shared TypeScript
+- **`packages/protocol`** (`@mapcentia/gc2-agent-protocol`) — shared TypeScript
   types for the chat wire protocol (`ChatRequest`, `AgentEvent`,
   `PendingToolRequest`, `ResumePayload`, …). No runtime dependencies; built
   with `tsc`.
-- **`packages/server`** (`@centia-io/agent-server`) — a Hono HTTP server
+- **`packages/server`** (`@mapcentia/gc2-agent-server`) — a Hono HTTP server
   (`POST /api/chat`, `GET /api/health`) that drives the agent loop: it talks
   to an LLM provider (Bedrock, Anthropic, or an OpenAI-compatible endpoint),
   spawns a per-user Centia MCP stdio process, enforces tool guardrails, and
   streams newline-delimited JSON events back to the client.
-- **`packages/ui`** (`@centia-io/agent-ui`) — a React chat component
+- **`packages/ui`** (`@mapcentia/gc2-agent-ui`) — a React chat component
   (`AgentChat`) plus an ndjson streaming client, for embedding the agent in a
   frontend app.
 
@@ -22,11 +22,11 @@ workspace packages:
 ```bash
 pnpm install
 cp packages/server/.env.example packages/server/.env   # then edit it
-pnpm --filter @centia-io/agent-server dev
+pnpm --filter @mapcentia/gc2-agent-server dev
 ```
 
 The server listens on `PORT` (default `8790`). Requests to `/api/chat`
-require an `Authorization: Bearer <centia-token>` header — that token is the
+require an `Authorization: Bearer <gc2-token>` header — that token is the
 caller's own Centia access token, obtained through the normal SDK OAuth flow
 in the client app, not a server-side secret.
 
@@ -48,14 +48,14 @@ Completions fallback is future work.
 
 `MCP_ARGS` is always hard-required (how to invoke the Centia MCP server over
 stdio); `MCP_COMMAND` defaults to `node` and `API_BASE_URL` defaults to
-`https://api.centia.io` if unset. Recommend setting all three explicitly
+`https://api.gc2.io` if unset. Recommend setting all three explicitly
 rather than relying on the defaults.
 
 The server also injects the MCP server package's global core rules into the
 system prompt and serves its `skills/*/SKILL.md` guides through a local
 `readSkill` tool (a catalog of names + descriptions lives in the prompt; the
 model loads guides on demand). The core rules come from the
-`skills/centia-rules/SKILL.md` skill (mcp-server >= 1.0.36, where `AGENTS.md`
+`skills/gc2-rules/SKILL.md` skill (mcp-server >= 1.1.0, where `AGENTS.md`
 is only a pointer) and fall back to `AGENTS.md` on older packages
 (>= 1.0.17). The docs root is derived from `MCP_ARGS` (package root of the
 invoked `dist/index.js`) and can be overridden with `MCP_DOCS_PATH`. Missing
@@ -82,7 +82,7 @@ Image properties:
 - `HEALTHCHECK` polls `GET /api/health` every 30 s. It does not exercise
   the LLM credentials — a bad provider config shows up in the boot log, not
   in the health status.
-- `@centia-io/mcp-server` is installed globally, pinned by the
+- `@mapcentia/gc2-mcp-server` is installed globally, pinned by the
   `MCP_SERVER_VERSION` build arg; `MCP_ARGS` already points at it.
 - The pnpm version is pinned through `packageManager` in the root
   `package.json`, so the lockfile and the installer always match.
@@ -98,7 +98,7 @@ deploy` does not read `.env` on its own, so resolve it first:
 
 ```bash
 docker compose build && docker compose push
-docker stack deploy -c <(docker compose config) centia-agent
+docker stack deploy -c <(docker compose config) gc2-agent
 ```
 
 ### Reverse-proxy contract

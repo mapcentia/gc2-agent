@@ -1,5 +1,5 @@
 ---
-name: centia-rules
+name: gc2-rules
 description: Global hard rules for the fixture. Load this first.
 ---
 

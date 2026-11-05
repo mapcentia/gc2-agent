@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type Anthropic from "@anthropic-ai/sdk";
-import type { AgentEvent } from "@centia-io/agent-protocol";
+import type { AgentEvent } from "@mapcentia/gc2-agent-protocol";
 import { runAgentStream } from "../src/chat.js";
 import type { LlmAdapter, ModelTurn, ToolRequest } from "../src/llm.js";
 

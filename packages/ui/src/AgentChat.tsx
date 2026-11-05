@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { AgentEvent, AppContext, TextMessage } from "@centia-io/agent-protocol";
+import type { AgentEvent, AppContext, TextMessage } from "@mapcentia/gc2-agent-protocol";
 import { streamChat } from "./stream.js";
 import { MessageView } from "./MessageView.js";
 import { LABELS, type UiAssistantMessage, type UiMessage } from "./types.js";
@@ -47,7 +47,7 @@ export function AgentChat(props: AgentChatProps) {
   /** Run one server request (fresh turn or resume) and stream into a draft. */
   const run = async (
     history: TextMessage[],
-    resumePayload: import("@centia-io/agent-protocol").ResumePayload | undefined,
+    resumePayload: import("@mapcentia/gc2-agent-protocol").ResumePayload | undefined,
     assistantId: string,
   ) => {
     setBusy(true);

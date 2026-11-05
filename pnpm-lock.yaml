@@ -22,12 +22,12 @@ importers:
       '@anthropic-ai/sdk':
         specifier: ^0.121.0
         version: 0.121.0(zod@4.4.3)
-      '@centia-io/agent-protocol':
-        specifier: workspace:*
-        version: link:../protocol
       '@hono/node-server':
         specifier: ^2.1.1
         version: 2.1.1(hono@4.13.5)
+      '@mapcentia/gc2-agent-protocol':
+        specifier: workspace:*
+        version: link:../protocol
       '@modelcontextprotocol/sdk':
         specifier: ^1.30.0
         version: 1.30.0(zod@4.4.3)
@@ -53,7 +53,7 @@ importers:
 
   packages/ui:
     dependencies:
-      '@centia-io/agent-protocol':
+      '@mapcentia/gc2-agent-protocol':
         specifier: workspace:*
         version: link:../protocol
       react-markdown:

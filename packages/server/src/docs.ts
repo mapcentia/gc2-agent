@@ -5,7 +5,7 @@ import type Anthropic from "@anthropic-ai/sdk";
 import type { ToolExecutionResult, ToolRequest } from "./llm.js";
 
 /**
- * Knowledge shipped with the Centia MCP server: the global core rules and
+ * Knowledge shipped with the GC2 MCP server: the global core rules and
  * the skills/<name>/SKILL.md guides. Injected into the agent so it follows
  * the same conventions as the coding agents (payload formats, id
  * round-trips, privileges, ...). The core rules become a system block;
@@ -13,12 +13,12 @@ import type { ToolExecutionResult, ToolRequest } from "./llm.js";
  * to keep the prompt small.
  *
  * Where the core rules live changed in mcp-server 1.0.36: they moved from
- * AGENTS.md into skills/centia-rules/SKILL.md and AGENTS.md became a
+ * AGENTS.md into skills/gc2-rules/SKILL.md and AGENTS.md became a
  * pointer stub. We prefer the skill and fall back to AGENTS.md for older
  * packages.
  */
 
-export const CORE_RULES_SKILL = "centia-rules";
+export const CORE_RULES_SKILL = "gc2-rules";
 
 export type SkillEntry = { name: string; description: string; body: string };
 export type CoreRules = { source: typeof CORE_RULES_SKILL | "AGENTS.md"; body: string };
@@ -119,7 +119,7 @@ export const loadAgentDocs = async (root: string | null): Promise<AgentDocs> => 
 export const READ_SKILL_TOOL: Anthropic.Tool = {
   name: "readSkill",
   description:
-    "Load the full text of a Centia skill guide by name. The available skills and what they cover are listed in the system prompt. Read the relevant skill BEFORE using its tools (e.g. centia-map-styling before editing classes/styles/labels).",
+    "Load the full text of a GC2 skill guide by name. The available skills and what they cover are listed in the system prompt. Read the relevant skill BEFORE using its tools (e.g. gc2-map-styling before editing classes/styles/labels).",
   input_schema: {
     type: "object" as const,
     properties: {
