@@ -33,8 +33,12 @@ export function ConfirmCard({
         const decision = confirm.decisions[p.id];
         return (
           <div key={p.id} className="ca-confirm-item">
-            <code className="ca-confirm-name">{p.name}</code>
-            <pre className="ca-confirm-input">{JSON.stringify(p.input, null, 2)}</pre>
+            <details className="ca-confirm-details">
+              <summary>
+                <code className="ca-confirm-name">{p.name}</code>
+              </summary>
+              <pre className="ca-confirm-input">{JSON.stringify(p.input, null, 2)}</pre>
+            </details>
             {confirm.resolved || decision !== undefined ? (
               <span className={`ca-confirm-decided ${decision ? "ca-ok" : "ca-no"}`}>
                 {decision ? labels.approve : labels.deny}
