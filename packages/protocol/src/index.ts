@@ -7,7 +7,7 @@ export type TextMessage = { role: Role; content: string };
 
 /** Host-app context injected into the system prompt. */
 export type AppContext = {
-  /** Host application id, e.g. "centia-app". */
+  /** Host application id, e.g. "gc2-app". */
   app: string;
   /** Optional free-text description of where the user is. */
   description?: string;

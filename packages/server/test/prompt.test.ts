@@ -4,11 +4,11 @@ import { renderContextBlock, renderCoreRulesBlock, renderSkillCatalog, SYSTEM_PR
 
 test("context block renders app, description and data", () => {
   const block = renderContextBlock({
-    app: "centia-app",
+    app: "gc2-app",
     description: "User is on the Map page",
     data: { schema: "jordforurening", activeLayers: ["a.b"] },
   });
-  assert.match(block, /centia-app/);
+  assert.match(block, /gc2-app/);
   assert.match(block, /Map page/);
   assert.match(block, /jordforurening/);
 });
