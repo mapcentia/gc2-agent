@@ -146,6 +146,14 @@ export function AgentChat(props: AgentChatProps) {
     await run(toWire(history), undefined, assistantId);
   };
 
+  /** Start over: drop the whole history (the server is stateless, so the UI
+   *  messages are the only context) and any confirm card still pending. */
+  const reset = () => {
+    if (busyRef.current) return;
+    setMessages([]);
+    setError(null);
+  };
+
   /** Look up an unresolved confirm on an assistant message (null while busy). */
   const activeConfirm = (messageId: string) => {
     if (busyRef.current) return null;
@@ -203,6 +211,13 @@ export function AgentChat(props: AgentChatProps) {
 
   return (
     <div className="ca-root">
+      {messages.length > 0 && (
+        <div className="ca-toolbar">
+          <button type="button" className="ca-btn ca-btn-new" disabled={busy} onClick={reset}>
+            {labels.newChat}
+          </button>
+        </div>
+      )}
       <div className="ca-scroll" ref={scrollerRef}>
         {messages.length === 0 && (
           <div className="ca-empty">

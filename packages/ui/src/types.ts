@@ -30,6 +30,7 @@ export type UiMessage = UiUserMessage | UiAssistantMessage;
 export type Labels = {
   placeholder: string;
   send: string;
+  newChat: string;
   thinking: string;
   approve: string;
   deny: string;
@@ -46,6 +47,7 @@ export const LABELS: Record<"da" | "en", Labels> = {
   da: {
     placeholder: "Skriv en besked… (Enter sender, Shift+Enter ny linje)",
     send: "Send",
+    newChat: "Ny chat",
     thinking: "Tænker…",
     approve: "Godkend",
     deny: "Afvis",
@@ -61,6 +63,7 @@ export const LABELS: Record<"da" | "en", Labels> = {
   en: {
     placeholder: "Type a message… (Enter to send, Shift+Enter for newline)",
     send: "Send",
+    newChat: "New chat",
     thinking: "Thinking…",
     approve: "Approve",
     deny: "Deny",

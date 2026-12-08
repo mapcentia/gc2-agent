@@ -58,6 +58,8 @@
 .ca-btn-approve { border-color: var(--ca-ok); color: var(--ca-ok); }
 .ca-btn-deny { border-color: var(--ca-no); color: var(--ca-no); }
 .ca-btn-send { background: var(--ca-accent); border-color: var(--ca-accent); color: #fff; }
+.ca-toolbar { display: flex; justify-content: flex-end; padding: 6px 10px; border-bottom: 1px solid var(--ca-border); }
+.ca-btn-new { color: var(--ca-muted); font-size: 12px; padding: 2px 10px; }
 .ca-inputrow { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--ca-border); }
 .ca-input { flex: 1; resize: none; border: 1px solid var(--ca-border); border-radius: 6px; background: var(--ca-bg); color: var(--ca-fg); padding: 6px 10px; font: inherit; }
 .ca-thinking { color: var(--ca-muted); }
