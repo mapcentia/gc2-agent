@@ -9,6 +9,9 @@
  *
  * Unknown names default to deny so new MCP tools fail closed until
  * classified here.
+ *
+ * The local fetchUrl tool (outbound HTTP GET) is classified by
+ * FETCH_URL_MODE — see fetchUrlMode below.
  */
 
 const DENY = new Set([
@@ -31,7 +34,37 @@ const READ_EXTRA = new Set(["postSql", "readSkill"]);
 
 export type ToolClass = "read" | "write" | "deny";
 
+export const FETCH_URL_TOOL_NAME = "fetchUrl";
+
+export type FetchUrlMode = "confirm" | "auto" | "off";
+
+/**
+ * How the fetchUrl tool is gated (env FETCH_URL_MODE):
+ *   confirm (default) — every fetch needs the user's approval, like a write.
+ *                       It changes nothing in GC2, but an auto-run fetch next
+ *                       to auto-run reads is an exfiltration channel: a
+ *                       prompt injection in fetched or stored content could
+ *                       smuggle query results out in a URL. The confirmation
+ *                       shows the user the exact URL first.
+ *   auto              — runs without confirmation, like a read.
+ *   off               — the tool is not offered at all.
+ * Unrecognized values fall back to confirm.
+ */
+export const fetchUrlMode = (
+  env: Record<string, string | undefined> = process.env,
+): FetchUrlMode => {
+  const raw = env["FETCH_URL_MODE"]?.trim().toLowerCase();
+  return raw === "auto" || raw === "off" ? raw : "confirm";
+};
+
+const FETCH_CLASS: Record<FetchUrlMode, ToolClass> = {
+  confirm: "write",
+  auto: "read",
+  off: "deny",
+};
+
 export const classifyTool = (name: string): ToolClass => {
+  if (name === FETCH_URL_TOOL_NAME) return FETCH_CLASS[fetchUrlMode()];
   if (DENY.has(name)) return "deny";
   if (name.startsWith("get") || READ_EXTRA.has(name)) return "read";
   if (/^(post|patch|delete)[A-Z]/.test(name)) return "write";

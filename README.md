@@ -124,7 +124,8 @@ the host app's origin.
    its Bearer token; the server streams ndjson `AgentEvent`s.
 2. Read-class tool calls (`get*`, guarded `postSql` `SELECT`/`WITH`/`EXPLAIN`/`SHOW`)
    execute automatically within the turn.
-3. A turn containing any write-class tool call (`post*`/`patch*`/`delete*`)
+3. A turn containing any write-class tool call (`post*`/`patch*`/`delete*`,
+   and `fetchUrl` unless `FETCH_URL_MODE=auto`)
    executes nothing: the server emits a single `confirm_request` event with
    all pending calls and an opaque `snapshot`, and ends the stream with
    `stopReason: "awaiting_confirmation"`.
@@ -151,4 +152,21 @@ the host app's origin.
     explicit per-call user confirmation (see above) before execution.
   - `read` — `get*` tools and `postSql`, the latter only when the query is
     verified `SELECT`/`WITH`/`EXPLAIN`/`SHOW`; these auto-execute.
+- **Outbound HTTP (`fetchUrl`).** A local tool that lets the agent `GET` a
+  public URL, e.g. a WFS `GetCapabilities` document. The request leaves
+  from the agent server, so it is guarded in code: `http`/`https` and `GET`
+  only, no credentials or custom headers, redirects re-validated per hop,
+  20 s / 5 MB caps, and every address the host resolves to must be public
+  (loopback, private, link-local/metadata and similar ranges are refused,
+  checked inside the socket's own DNS lookup so rebinding cannot slip by).
+  `FETCH_URL_MODE` sets the gating:
+  - `confirm` (default) — each fetch needs the user's approval, exactly
+    like a write. An auto-run fetch beside auto-run reads would be an
+    exfiltration channel for a prompt injection; the confirmation shows
+    the user the exact URL first.
+  - `auto` — fetches run without confirmation, like a read.
+  - `off` — the tool is not offered.
+
+  `FETCH_ALLOW_PRIVATE=true` disables the address check so a dev setup can
+  reach `localhost`; never set it in production.
 

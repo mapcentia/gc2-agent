@@ -78,6 +78,10 @@ services:
       - MCP_COMMAND=node
       - MCP_ARGS=/usr/local/lib/node_modules/@mapcentia/gc2-mcp-server/dist/index.js
       - API_BASE_URL=${API_BASE_URL:-https://api.gc2.io}
+      # --- fetchUrl tool (outbound HTTP GET to public URLs) ------------------
+      # confirm (default) | auto | off. Private/internal addresses are always
+      # blocked here; do not set FETCH_ALLOW_PRIVATE in production.
+      - FETCH_URL_MODE=${FETCH_URL_MODE:-confirm}
       - PORT=8790
     # Graceful shutdown is not implemented in the server (no SIGTERM handler;
     # pooled MCP children are not closed explicitly). tini in the image

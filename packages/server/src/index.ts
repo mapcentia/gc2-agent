@@ -7,6 +7,8 @@ import type { ChatRequest } from "@mapcentia/gc2-agent-protocol";
 import { verifyToken } from "./auth.js";
 import { mcpExecutor, runAgentStream, type ExecuteFn } from "./chat.js";
 import { READ_SKILL_TOOL, loadAgentDocs, resolveDocsRoot, skillReader } from "./docs.js";
+import { FETCH_URL_TOOL, fetchOptionsFromEnv, urlFetcher } from "./fetch.js";
+import { classifyTool, fetchUrlMode } from "./guardrails.js";
 import { McpPool } from "./mcpPool.js";
 import { createAdapterFromEnv } from "./provider.js";
 import {
@@ -32,6 +34,11 @@ if (!docsRoot) {
 } else if (!docs.coreRules) {
   console.warn(`[boot] no core rules found under ${docsRoot} (expected skills/gc2-rules/SKILL.md or AGENTS.md)`);
 }
+
+// Local outbound-HTTP tool (FETCH_URL_MODE=off removes it entirely).
+const fetchEnabled = classifyTool(FETCH_URL_TOOL.name) !== "deny";
+const fetchUrl = urlFetcher(fetchOptionsFromEnv(process.env));
+const localTools = fetchEnabled ? [FETCH_URL_TOOL, READ_SKILL_TOOL] : [READ_SKILL_TOOL];
 
 const staticSystemBlocks: string[] = [SYSTEM_PROMPT];
 if (docs.coreRules) {
@@ -95,13 +102,17 @@ app.post("/api/chat", async (c) => {
 
   const mcpExec = mcpExecutor(session);
   const execute: ExecuteFn = (req) =>
-    req.name === READ_SKILL_TOOL.name ? readSkill(req) : mcpExec(req);
+    req.name === READ_SKILL_TOOL.name
+      ? readSkill(req)
+      : req.name === FETCH_URL_TOOL.name
+        ? fetchUrl(req)
+        : mcpExec(req);
 
   return stream(c, async (s) => {
     const events = runAgentStream({
       adapter,
       systemBlocks,
-      tools: [...session.tools, READ_SKILL_TOOL],
+      tools: [...session.tools, ...localTools],
       messages: body.messages,
       resume: body.resume,
       execute,
@@ -121,5 +132,6 @@ serve({ fetch: app.fetch, port: PORT }, (info) => {
   console.log(`gc2-agent server on http://localhost:${info.port}`);
   console.log(`provider=${adapter.provider} model=${adapter.model}`);
   console.log(`mcp: ${process.env["MCP_COMMAND"] ?? "node"} ${process.env["MCP_ARGS"] ?? "(MCP_ARGS not set!)"}`);
+  console.log(`fetchUrl: mode=${fetchUrlMode()}`);
   console.log(`docs: coreRules=${docs.coreRules?.source ?? "none"} skills=${docs.skills.length}`);
 });
