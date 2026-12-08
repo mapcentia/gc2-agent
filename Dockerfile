@@ -9,7 +9,7 @@
 ARG NODE_IMAGE=node:22-slim
 # Pinned so a rebuild is reproducible. Bump deliberately; >= 1.1.0 ships the
 # core rules as the gc2-rules skill (1.0.17+ works via the AGENTS.md fallback).
-ARG MCP_SERVER_VERSION=1.1.0
+ARG MCP_SERVER_VERSION=1.2.18
 
 ###############################################################################
 # Stage 1 - install workspace deps + build the protocol package
