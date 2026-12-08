@@ -61,7 +61,8 @@ export const resolveDocsRoot = (
   return null;
 };
 
-const FRONTMATTER = /^---\n([\s\S]*?)\n---/;
+// \r?\n: SKILL.md files are CRLF on a Windows checkout (git autocrlf).
+const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---/;
 
 const stripFrontmatter = (text: string): string => text.replace(FRONTMATTER, "").trim();
 
@@ -69,7 +70,7 @@ const parseFrontmatter = (text: string): { name: string; description: string } |
   const m = FRONTMATTER.exec(text);
   if (!m) return null;
   const fields: Record<string, string> = {};
-  for (const line of m[1]!.split("\n")) {
+  for (const line of m[1]!.split(/\r?\n/)) {
     const kv = /^(\w+):\s*(.*)$/.exec(line);
     if (kv) fields[kv[1]!] = kv[2]!.trim();
   }
